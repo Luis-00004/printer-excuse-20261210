@@ -12,12 +12,14 @@ LINE = "The printer printed my excuse right on deadline \u2014 as a QR code, so 
 
 
 def main() -> int:
+    if not 1 <= len(LINE) <= 160:
+        raise ValueError("excuse line must be 1-160 characters")
     out_path = sys.argv[1] if len(sys.argv) > 1 else "/output/entry.txt"
     parent = os.path.dirname(out_path)
     if parent:
         os.makedirs(parent, exist_ok=True)
-    with open(out_path, "w", encoding="utf-8", newline="") as f:
-        f.write(LINE)
+    with open(out_path, "wb") as f:
+        f.write(LINE.encode("utf-8"))
     return 0
 
 
